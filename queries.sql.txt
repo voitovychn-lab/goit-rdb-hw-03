@@ -1,0 +1,26 @@
+-- 1 --
+CREATE SCHEMA IF NOT EXISTS hw3;
+USE hw3;
+
+SELECT * FROM products;
+SELECT name, phone FROM shippers;
+
+-- 2 --
+SELECT AVG(price), MIN(price), MAX(price) FROM products;
+
+-- 3 --
+SELECT DISTINCT category_id, price FROM products 
+ORDER BY price DESC 
+LIMIT 10;
+
+-- 4.1 --
+SELECT COUNT(*) FROM products 
+WHERE price BETWEEN 20 AND 100;
+
+-- 4.2 --
+SELECT COUNT(*) FROM products 
+WHERE price >= 20 AND price <= 100;
+
+-- 5 --
+SELECT supplier_id, COUNT(*) AS product_count, AVG(price) FROM products 
+GROUP BY supplier_id;
